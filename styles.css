@@ -1,0 +1,236 @@
+/* Sonia Feigelson, LMSW: Sentence layout, black and white with color-wipe links.
+   Fonts: Inter Tight (headings and answers), Inter (text). Change the font names below (and the Google Fonts link in each page) to switch typefaces.
+   Link colors: edit the COLORS list at the top of site.js. */
+:root{
+  --paper:#FFFFFF;
+  --ink:#1B1B1B;
+  --body:#3F3F3F;
+  --mute:#6E6E6E;
+  --faint:#8A8A8A;
+  --line:#E4E2DE;
+  --tint:#EFECE6;
+  --accent:#1B1B1B;
+  --line-strong:#C9C6C0;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 1.5rem);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--body);
+  font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem;z-index:5}
+h1,h2,h3{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;color:var(--ink);line-height:1.05;margin:0;letter-spacing:-.02em}
+p{margin:0 0 1.1em}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+
+/* Header */
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:.75rem 2rem;flex-wrap:wrap;padding-top:1.25rem;padding-bottom:1.25rem}
+.brand{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;font-size:1rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;line-height:1.2}
+.nav ul{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem}
+
+/* Home: the sentence */
+.hero{padding:clamp(3.5rem,10vw,7rem) 0 clamp(3rem,7vw,5rem);text-align:center}
+.hero .ask{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.02;color:var(--ink);margin:0}
+.where{margin:clamp(1.75rem,4vw,2.5rem) 0 0;color:var(--mute);font-size:.98rem}
+.options{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem clamp(1rem,3vw,2rem);margin-top:.6rem}
+.panels{margin-top:clamp(2.5rem,6vw,4.5rem);text-align:left}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,4.5rem);align-items:center;padding:1rem 0}
+.panel[hidden]{display:none}
+.panel + .panel{border-top:1px solid var(--line);margin-top:1.5rem;padding-top:2.5rem}
+.js .panel + .panel{border-top:0;margin-top:0;padding-top:1rem}
+.who{color:var(--mute);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .75rem}
+.panel h2,.page-hero h1{font-size:clamp(2.2rem,4.5vw,3.25rem);margin:0 0 1rem}
+.photo{aspect-ratio:4/3;background:var(--tint);display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;color:var(--mute);font-family:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;font-style:italic;font-size:1.25rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo:has(img){padding:0}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.75rem}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;cursor:pointer;font-family:inherit;text-decoration:none;padding:.8rem 1.35rem;font-weight:500;font-size:.95rem}
+.btn:hover{text-decoration:none;opacity:.9}
+@media (max-width:760px){.panel{grid-template-columns:1fr}.photo{aspect-ratio:16/10}}
+
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2.5rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1rem 1rem;font-size:.95rem;color:var(--mute);margin:0}
+.facts li{list-style:none}
+
+/* Inner pages */
+.page-hero{padding:clamp(2.5rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
+.page-hero .panel{padding:0}
+.lede{font-size:1.15rem;color:var(--body)}
+
+/* Sections */
+.section{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(1.5rem,5vw,4rem)}
+.split > :last-child{max-width:40rem}
+.section h2{font-size:clamp(2rem,4vw,2.75rem)}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.about-teaser{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(1.75rem,5vw,4rem);align-items:center}
+.portrait{aspect-ratio:4/5;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--mute);font-family:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;font-style:italic;font-size:1.25rem}
+.portrait img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.about-teaser{grid-template-columns:1fr}.about-teaser .portrait{max-width:22rem}}
+.about-teaser h2{margin-bottom:1rem}
+.plain-list{list-style:none;padding:0;margin:0;columns:2 14rem;column-gap:2.5rem}
+.plain-list li{break-inside:avoid;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.fees{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.5rem;margin:0 0 2rem}
+.fees div{border-top:1px solid var(--ink);padding-top:.75rem}
+.fees dt{color:var(--mute);font-size:.95rem}
+.fees dd{margin:0;font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:2.4rem;color:var(--ink);line-height:1.1}
+.locations{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem 2.5rem}
+.locations address{font-style:normal}
+.locations strong{color:var(--ink);font-weight:500}
+
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;color:var(--ink);font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-size:1.15rem;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--accent)}
+details[open] summary::after{content:"\2013"}
+details p{margin:.75rem 0 0}
+
+.cta{text-align:center;padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line)}
+.cta h2{font-size:clamp(2.4rem,5vw,3.75rem);margin-bottom:1rem}
+.cta p{max-width:32rem;margin:0 auto}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:2.5rem 0 2.25rem;font-size:.92rem;color:var(--mute)}
+.site-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem 2.5rem}
+.site-footer .brand{font-size:.95rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin:.2rem 0}
+.site-footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.25rem;margin:0}
+
+/* ---------- Color wipe links: each link fills with its own color (set by site.js) ---------- */
+main a:not(.btn),.nav a,.site-footer a:not(.brand){
+  color:transparent;background-image:linear-gradient(90deg,var(--k,#A3123A) 50%,var(--rest,var(--ink)) 50%);
+  background-size:200% 100%;background-position:100% 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;transition:background-position .55s ease;
+  text-decoration:underline;text-decoration-color:var(--line-strong);text-decoration-thickness:1px}
+main a:not(.btn):hover,main a:not(.btn):focus-visible,.nav a:hover,.nav a:focus-visible,.site-footer a:not(.brand):hover,.site-footer a:not(.brand):focus-visible{background-position:0 0}
+.nav a{--rest:var(--mute);text-decoration:none}
+.nav a[aria-current]{--rest:var(--ink);text-decoration:underline;text-decoration-color:var(--line-strong)}
+.site-footer a:not(.brand){--rest:var(--body)}
+@media (prefers-reduced-motion:reduce){main a,.nav a,.site-footer a{transition:none}}
+
+/* ---------- Sentence: answers jump to their section ---------- */
+.option{--rest:var(--faint);font-family:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(2.5rem,6.2vw,4.4rem);line-height:1.15;padding:0 .25em .1em;margin:0 -.1em}
+/* Padding keeps italic overhangs (like the tail of an f) inside the color-wipe area */
+main a.option{text-decoration:none}
+
+/* ---------- Group sections on the home page, alternating sides ---------- */
+.group{padding:clamp(3rem,7vw,5rem) 0;border-top:1px solid var(--line)}
+.group .panel{padding:0}
+.group:nth-of-type(even) .panel > .photo{order:-1}
+@media (max-width:760px){.group:nth-of-type(even) .panel > .photo{order:0}}
+
+/* ---------- Photos: black and white until they come to life ---------- */
+.photo,.portrait{filter:grayscale(1);transition:filter .9s ease}
+.photo:hover,.portrait:hover,.photo.alive,.portrait.alive{filter:none}
+
+/* ---------- Contact form on every page ---------- */
+.get-in-touch{border-top:1px solid var(--line);padding:clamp(3.5rem,8vw,6rem) 0}
+.get-in-touch .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(2rem,5vw,4.5rem)}
+@media (max-width:760px){.get-in-touch .wrap{grid-template-columns:1fr}}
+.get-in-touch h2{font-size:clamp(2.4rem,5vw,3.5rem);margin-bottom:1rem}
+.get-in-touch .small{font-size:.92rem;color:var(--mute)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.25rem}
+.form .full{grid-column:1/-1}
+@media (max-width:520px){.form{grid-template-columns:1fr}}
+.form label{display:block;font-size:.9rem;color:var(--mute);margin-bottom:.35rem}
+.form input,.form select,.form textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:0;padding:.7rem .8rem}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.form textarea{min-height:7.5rem;resize:vertical}
+.form .hp{position:absolute;left:-9999px}
+.form .btn{justify-self:start}
+
+/* ===== Gallery tone: flush-left, quiet type, more air, art first ===== */
+body{font-size:.97rem;line-height:1.72}
+.wrap{max-width:78rem}
+.site-header .wrap{padding-top:1.75rem;padding-bottom:1.75rem}
+.nav ul{font-size:.88rem;gap:.35rem 1.6rem}
+
+/* Hero: flush left like a journal cover */
+.hero{text-align:left;padding:clamp(4.5rem,13vw,10rem) 0 clamp(4rem,10vw,7.5rem)}
+.hero .ask{font-weight:700;font-size:clamp(2.2rem,5.4vw,4.1rem);letter-spacing:-.035em;line-height:1;max-width:14ch}
+.options{justify-content:flex-start;gap:.1rem clamp(1rem,2.6vw,2rem);margin-top:1rem;margin-left:-.25em}
+.where{margin-top:clamp(2.5rem,5vw,3.5rem);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* Sections as gallery walls: no rules, lots of space, painting leads */
+.group{border-top:0;padding:clamp(3.5rem,9vw,7.5rem) 0}
+.group .panel{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,7vw,7rem);align-items:end}
+.group:nth-of-type(even) .panel{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.photo{aspect-ratio:4/5;background:transparent;padding:0}
+.photo img{object-fit:contain}
+.group .panel > div:not(.photo),.page-hero .panel > div:not(.photo){max-width:30rem;padding-bottom:1.5rem}
+.panel h2,.page-hero h1{font-size:clamp(1.7rem,3vw,2.3rem);letter-spacing:-.025em;line-height:1.08;margin:0 0 1.1rem}
+.who{font-size:.7rem;letter-spacing:.14em;margin:0 0 1rem}
+.btn{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.95rem 1.4rem}
+.actions{gap:1rem 1.75rem;margin-top:2rem}
+.text-link{font-size:.92rem}
+@media (max-width:760px){
+  .group .panel,.group:nth-of-type(even) .panel{grid-template-columns:1fr;gap:2rem}
+  .group .panel > .photo,.group:nth-of-type(even) .panel > .photo{order:-1;max-width:24rem}
+  .photo{aspect-ratio:4/5}
+}
+
+/* Other sections: quieter */
+.section{border-top:1px solid var(--line);padding:clamp(3.5rem,8vw,6rem) 0}
+.section h2,.get-in-touch h2{font-size:clamp(1.6rem,2.8vw,2.1rem);letter-spacing:-.025em}
+.about-teaser{align-items:end}
+.portrait{aspect-ratio:4/5}
+.plain-list li{font-size:.95rem}
+summary{font-size:1.02rem}
+.get-in-touch h2{margin-bottom:1.1rem}
+.form label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.page-hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5rem)}
+.page-hero .panel{align-items:end;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,7vw,7rem)}
+.lede{font-size:1.05rem}
+.site-footer{font-size:.85rem}
+
+/* Answers: upright grotesque to match the gallery type; each fills with a painting color on hover */
+.option{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal;font-weight:500;
+  font-size:clamp(2.2rem,5.4vw,4.1rem);letter-spacing:-.035em;line-height:1.05;padding:0 .08em .06em}
+.options{margin-left:-.08em;gap:.05rem clamp(.9rem,2.4vw,1.8rem);margin-top:.35rem}
+
+/* Your photo: always in color, so visitors meet you warmly at first glance */
+.portrait,.portrait:hover,.portrait.alive{filter:none}
+
+/* Phones: paintings share the screen with their text instead of filling it */
+@media (max-width:760px){
+  .group{padding:clamp(2.5rem,10vw,3.5rem) 0}
+  .group .panel > .photo,.group:nth-of-type(even) .panel > .photo,.page-hero .panel > .photo{max-width:min(58vw,14rem);margin-bottom:-.5rem}
+  .page-hero .panel{grid-template-columns:1fr}
+  .about-teaser .portrait{max-width:16rem}
+  .hero{padding:3.5rem 0 3rem}
+}
+
+/* Services: collapsible sections */
+.svc-list{border-top:0;padding-top:0}
+.svc{border-top:1px solid var(--line);border-bottom:0;padding:0}
+.svc:last-of-type{border-bottom:1px solid var(--line)}
+.svc>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0}
+.svc>summary::-webkit-details-marker{display:none}
+.svc>summary h2{margin:0;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.svc>summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--mute);font-family:"Inter",Helvetica,Arial,sans-serif}
+.svc[open]>summary::after{content:"\2013"}
+.svc>summary:hover::after{color:var(--ink)}
+.svc-body{max-width:42rem;padding:0 0 2rem}
+.svc-body p:first-child{margin-top:0}
+
+/* What I help with: grouped by theme */
+.help h2{margin-bottom:2.25rem}
+.help-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:2.25rem 2.5rem}
+.help-group .who{margin-bottom:.6rem}
+.help-group .plain-list{columns:1}
+.help-group .plain-list li{font-size:.92rem;padding:.4rem 0}
+@media (min-width:1050px){.help-groups{grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem 1.75rem}}
+@media (min-width:640px) and (max-width:1049px){.help-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.faq-list{margin:.6rem 0 0;padding-left:1.2rem}
+.faq-list li{margin:.3rem 0}
